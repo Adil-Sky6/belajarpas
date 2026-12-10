@@ -1,9 +1,20 @@
+@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap");
 @import "tailwindcss";
 
+@theme {
+  --color-ink: #16245e;
+  --color-pen: #2748d8;
+  --color-paper: #f3f6fd;
+  --color-rule: #d5ddf2;
+  --color-mark: #ffe45c;
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+}
+
 body {
-  font-family: "Inter", system-ui, sans-serif;
-  background: #f8fafc;
-  color: #0f172a;
+  font-family: var(--font-body);
+  background: #ffffff;
+  color: #1e2433;
 }
 
 @keyframes fade-in {
@@ -13,4 +24,50 @@ body {
 
 .fade-in {
   animation: fade-in 0.3s ease-out;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+section[id] {
+  scroll-margin-top: 4.5rem;
+}
+
+/* Garis buku tulis dan garis margin untuk kartu pertanyaan */
+.ruled {
+  background-image: linear-gradient(transparent 31px, #d5ddf2 32px);
+  background-size: 100% 32px;
+}
+
+.ruled::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 2rem;
+  width: 2px;
+  background: #2748d8;
+  opacity: 0.35;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+::selection {
+  background: #ffe45c;
+  color: #16245e;
+}
+
+:focus-visible {
+  outline: 2px solid #2748d8;
+  outline-offset: 2px;
+}
+
+h1, h2 {
+  text-wrap: balance;
 }

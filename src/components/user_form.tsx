@@ -23,7 +23,7 @@ export default function UserForm({ onSubmit }: UserFormProps) {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="fade-in">
-      <h2 className="mb-2 text-2xl font-bold text-slate-900">Hampir selesai</h2>
+      <h2 className="mb-2 font-display text-2xl font-extrabold text-ink">Hampir selesai</h2>
       <p className="mb-6 text-slate-600">Isi data berikut untuk melihat hasil kuismu.</p>
 
       <label className="mb-1 block text-sm font-medium text-slate-700" htmlFor="name">
@@ -33,7 +33,7 @@ export default function UserForm({ onSubmit }: UserFormProps) {
         id="name"
         value={user.name}
         onChange={(event) => setUser({ ...user, name: event.target.value })}
-        className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
+        className="w-full rounded-md border border-slate-300 px-4 py-3 focus:border-pen"
       />
       {errors.name && <p className="mt-1 text-sm text-red-600">{errors.name}</p>}
 
@@ -45,13 +45,13 @@ export default function UserForm({ onSubmit }: UserFormProps) {
         type="email"
         value={user.email}
         onChange={(event) => setUser({ ...user, email: event.target.value })}
-        className="w-full rounded-xl border border-slate-300 px-4 py-3 outline-none focus:border-blue-600"
+        className="w-full rounded-md border border-slate-300 px-4 py-3 focus:border-pen"
       />
       {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
 
       <button
         type="submit"
-        className="mt-8 w-full rounded-xl bg-blue-600 px-6 py-3 font-semibold text-white shadow-md transition hover:bg-blue-700"
+        className="mt-8 w-full rounded-md bg-pen px-6 py-3 font-semibold text-white transition hover:bg-ink"
       >
         Lihat Hasil
       </button>

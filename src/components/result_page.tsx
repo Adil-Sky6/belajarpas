@@ -1,5 +1,6 @@
-import { CheckCircle2, RotateCcw } from "lucide-react";
+import { RotateCcw } from "lucide-react";
 import { LEARNING_STYLES } from "../data/learning_styles";
+import { QUESTIONS } from "../data/questions";
 import type { LearningStyle, QuizResult } from "../types/quiz";
 
 interface ResultPageProps {
@@ -15,40 +16,44 @@ export default function ResultPage({ userName, result, onRestart }: ResultPagePr
 
   return (
     <div className="fade-in">
-      <p className="text-sm text-slate-500">Halo, {userName}. Gaya belajarmu adalah</p>
-      <h2 className="mb-3 text-4xl font-bold text-blue-600">{mainInfo.label}</h2>
+      <p className="text-slate-600">Halo, {userName}. Gaya belajarmu paling condong ke</p>
+      <h2 className="mb-4 font-display text-5xl font-extrabold text-ink">{mainInfo.label}</h2>
 
       {hasTie && (
-        <p className="mb-4 rounded-xl bg-violet-50 p-3 text-sm text-violet-800">
-          Skormu seimbang antara {tiedLabels}. Kamu punya kecenderungan kombinasi, jadi tips di
-          bawah bisa kamu padukan.
+        <p className="mb-5 border-l-4 border-ink bg-mark/40 p-3 text-sm text-ink">
+          Skormu seimbang antara {tiedLabels}. Kamu punya kecenderungan kombinasi, jadi tips di bawah bisa
+          dipadukan.
         </p>
       )}
 
-      <p className="mb-6 text-slate-600">{mainInfo.description}</p>
+      <p className="mb-8 max-w-prose leading-7 text-slate-700">{mainInfo.description}</p>
 
-      <div className="mb-6 space-y-3">
-        {(Object.keys(result.scores) as LearningStyle[]).map((style) => (
-          <div key={style}>
-            <div className="mb-1 flex justify-between text-sm">
-              <span className="font-medium text-slate-700">{LEARNING_STYLES[style].label}</span>
-              <span className="text-slate-500">{result.scores[style]} poin</span>
+      <div className="mb-8 space-y-4">
+        {(Object.keys(result.scores) as LearningStyle[]).map((style) => {
+          const isMain = result.tiedStyles.includes(style);
+          return (
+            <div key={style}>
+              <div className="mb-1 flex justify-between text-sm">
+                <span className="font-bold text-ink">{LEARNING_STYLES[style].label}</span>
+                <span className="text-slate-500">
+                  {result.scores[style]} dari {QUESTIONS.length}
+                </span>
+              </div>
+              <div className="h-3 bg-rule">
+                <div
+                  className={`h-full ${isMain ? "bg-pen" : "bg-ink/30"}`}
+                  style={{ width: `${(result.scores[style] / QUESTIONS.length) * 100}%` }}
+                />
+              </div>
             </div>
-            <div className="h-2 overflow-hidden rounded-full bg-slate-200">
-              <div
-                className="h-full rounded-full bg-violet-500"
-                style={{ width: `${(result.scores[style] / 8) * 100}%` }}
-              />
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
-      <h3 className="mb-3 font-semibold text-slate-900">Tips belajar untukmu</h3>
-      <ul className="mb-8 space-y-2">
+      <h3 className="mb-3 font-display text-lg font-extrabold text-ink">Tips belajar untukmu</h3>
+      <ul className="mb-8 space-y-3">
         {mainInfo.tips.map((tip) => (
-          <li key={tip} className="flex gap-2 text-slate-600">
-            <CheckCircle2 size={20} className="mt-0.5 shrink-0 text-blue-600" />
+          <li key={tip} className="border-l-4 border-pen py-0.5 pl-4 leading-7 text-slate-700">
             {tip}
           </li>
         ))}
@@ -56,7 +61,7 @@ export default function ResultPage({ userName, result, onRestart }: ResultPagePr
 
       <button
         onClick={onRestart}
-        className="flex w-full items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
+        className="flex w-full items-center justify-center gap-2 rounded-md border-2 border-ink px-6 py-3 font-bold text-ink transition-colors hover:bg-ink hover:text-white"
       >
         <RotateCcw size={18} /> Ulangi Kuis
       </button>
