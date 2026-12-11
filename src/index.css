@@ -1,52 +1,78 @@
-@import url("https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Bricolage+Grotesque:wght@600;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
 @import "tailwindcss";
 
+/* Token desain BelajarPas. Semua warna dan bayangan dipakai lewat nama ini */
 @theme {
-  --color-ink: #16245e;
-  --color-pen: #2748d8;
-  --color-paper: #f3f6fd;
-  --color-rule: #d5ddf2;
-  --color-mark: #ffe45c;
-  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
-  --font-body: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --color-primary: #3157d5;
+  --color-primary-dark: #2343ae;
+  --color-secondary: #8b7cf6;
+  --color-secondary-dark: #6d5be0;
+  --color-canvas: #f8fafc;
+  --color-surface: #ffffff;
+  --color-heading: #172554;
+  --color-body: #64748b;
+  --color-line: #e2e8f0;
+  --color-success: #16a34a;
+  --color-danger: #dc2626;
+
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(23 37 84 / 0.04), 0 8px 24px -10px rgb(23 37 84 / 0.12);
 }
 
-body {
-  font-family: var(--font-body);
-  background: #ffffff;
-  color: #1e2433;
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background: var(--color-canvas);
+    color: var(--color-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
 }
 
+/* Satu animasi masuk untuk halaman, pergantian pertanyaan, dan hasil */
 @keyframes fade-in {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: translateY(0); }
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .fade-in {
-  animation: fade-in 0.3s ease-out;
+  animation: fade-in 0.35s ease-out;
 }
 
-html {
-  scroll-behavior: smooth;
-}
+@layer base {
+  ::selection {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
 
-section[id] {
-  scroll-margin-top: 4.5rem;
-}
-
-/* Garis buku tulis dan garis margin untuk kartu pertanyaan */
-.ruled {
-  background-image: linear-gradient(transparent 31px, #d5ddf2 32px);
-  background-size: 100% 32px;
-}
-
-.ruled::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 2rem;
-  width: 2px;
-  background: #2748d8;
-  opacity: 0.35;
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -56,18 +82,7 @@ section[id] {
   html {
     scroll-behavior: auto;
   }
-}
-
-::selection {
-  background: #ffe45c;
-  color: #16245e;
-}
-
-:focus-visible {
-  outline: 2px solid #2748d8;
-  outline-offset: 2px;
-}
-
-h1, h2 {
-  text-wrap: balance;
+  * {
+    transition-duration: 0.01ms !important;
+  }
 }

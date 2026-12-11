@@ -1,36 +1,25 @@
 import { LEARNING_STYLES } from "../../data/learning_styles";
 import type { LearningStyle } from "../../types/quiz";
+import Container from "../container";
+import SectionHeading from "../section_heading";
+import StyleCard from "./style_card";
 
 const STYLE_KEYS = Object.keys(LEARNING_STYLES) as LearningStyle[];
 
-// Warna panel dibedakan agar tiga gaya mudah dikenali
-const PANEL_STYLES: Record<LearningStyle, string> = {
-  visual: "bg-paper text-ink",
-  auditory: "bg-pen text-white",
-  kinesthetic: "bg-ink text-white",
-};
-
 export default function LearningStylesSection() {
   return (
-    <section id="gaya-belajar" className="bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-        <h2 className="mb-3 font-display text-3xl font-extrabold text-ink">Tiga gaya belajar</h2>
-        <p className="mb-10 max-w-lg text-slate-700">
-          Kebanyakan orang campuran. Kuis ini mencari mana yang paling menonjol.
-        </p>
-        <div className="grid md:grid-cols-3">
-          {STYLE_KEYS.map((style) => {
-            const info = LEARNING_STYLES[style];
-            return (
-              <div key={style} className={`p-7 ${PANEL_STYLES[style]}`}>
-                <h3 className="mb-3 font-display text-2xl font-extrabold">{info.label}</h3>
-                <p className="mb-4 leading-7 opacity-90">{info.description}</p>
-                <p className="text-sm font-bold">Coba: <span className="font-normal">{info.tips[0]}</span></p>
-              </div>
-            );
-          })}
+    <section id="gaya-belajar" className="bg-canvas">
+      <Container className="py-16 md:py-24">
+        <SectionHeading
+          title="Tiga gaya belajar"
+          description="Kebanyakan orang campuran. Kuis ini mencari mana yang paling menonjol."
+        />
+        <div className="grid gap-5 md:grid-cols-3">
+          {STYLE_KEYS.map((style) => (
+            <StyleCard key={style} style={style} />
+          ))}
         </div>
-      </div>
+      </Container>
     </section>
   );
 }

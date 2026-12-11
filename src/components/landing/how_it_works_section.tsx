@@ -1,20 +1,29 @@
-import { STEPS } from "../../data/landing_content";
+import { HOW_IT_WORKS_ID, STEPS } from "../../data/landing_content";
+import Container from "../container";
+import SectionHeading from "../section_heading";
 
 export default function HowItWorksSection() {
+  const lastStepIndex = STEPS.length - 1;
+
   return (
-    <section id="cara-kerja" className="bg-white">
-      <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-        <h2 className="mb-10 font-display text-3xl font-extrabold text-ink">Caranya</h2>
-        <ol className="grid gap-8 md:grid-cols-3">
+    <section id={HOW_IT_WORKS_ID} className="border-y border-line bg-surface">
+      <Container className="py-16 md:py-24">
+        <SectionHeading title="Caranya" description="Tiga langkah, selesai dalam beberapa menit." />
+        <ol className="grid gap-10 md:grid-cols-3 md:gap-8">
           {STEPS.map((step, index) => (
-            <li key={step.title} className="border-t-4 border-pen pt-4">
-              <span className="font-display text-5xl font-extrabold text-pen">{index + 1}</span>
-              <h3 className="mb-1 mt-2 font-display text-lg font-semibold text-ink">{step.title}</h3>
-              <p className="leading-7 text-slate-700">{step.description}</p>
+            <li key={step.title} className="relative">
+              <span className="relative z-10 grid size-10 place-items-center rounded-full bg-primary text-base font-bold text-white">
+                {index + 1}
+              </span>
+              {index < lastStepIndex && (
+                <span aria-hidden="true" className="absolute left-14 right-0 top-5 hidden h-px bg-line md:block" />
+              )}
+              <h3 className="mb-2 mt-5 text-xl font-bold tracking-[-0.02em] text-heading">{step.title}</h3>
+              <p className="max-w-xs leading-7">{step.description}</p>
             </li>
           ))}
         </ol>
-      </div>
+      </Container>
     </section>
   );
 }

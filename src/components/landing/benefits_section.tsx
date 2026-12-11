@@ -1,21 +1,24 @@
 import { BENEFITS } from "../../data/landing_content";
+import Container from "../container";
+import SectionHeading from "../section_heading";
 
 export default function BenefitsSection() {
   return (
-    <section id="manfaat" className="bg-paper">
-      <div className="mx-auto max-w-5xl px-5 py-16 md:py-24">
-        <h2 className="mb-10 max-w-md font-display text-3xl font-extrabold text-ink">
-          Yang kamu dapat setelah kuis
-        </h2>
-        <dl>
-          {BENEFITS.map((item) => (
-            <div key={item.title} className="grid gap-2 border-t border-ink/20 py-6 md:grid-cols-[1fr_1.4fr] md:gap-10">
-              <dt className="font-display text-xl font-semibold text-ink">{item.title}</dt>
-              <dd className="max-w-lg leading-7 text-slate-700">{item.description}</dd>
-            </div>
+    <section id="manfaat" className="bg-canvas">
+      <Container className="py-16 md:py-24">
+        <SectionHeading title="Yang kamu dapat setelah kuis" />
+        <ul className="grid gap-10 md:grid-cols-3">
+          {BENEFITS.map(({ title, description, icon: Icon }) => (
+            <li key={title}>
+              <span className="mb-5 grid size-12 place-items-center rounded-xl bg-primary/10 text-primary">
+                <Icon size={24} aria-hidden="true" />
+              </span>
+              <h3 className="mb-2 text-xl font-bold tracking-[-0.02em] text-heading">{title}</h3>
+              <p className="leading-7">{description}</p>
+            </li>
           ))}
-        </dl>
-      </div>
+        </ul>
+      </Container>
     </section>
   );
 }

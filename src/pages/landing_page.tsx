@@ -9,7 +9,7 @@ import ProblemSection from "../components/landing/problem_section";
 
 export default function LandingPage() {
   return (
-    <>
+    <div className="fade-in">
       <Navbar />
       <main>
         <HeroSection />
@@ -20,6 +20,6 @@ export default function LandingPage() {
         <FinalCtaSection />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
