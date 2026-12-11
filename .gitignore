@@ -1,0 +1,27 @@
+# Dependensi
+node_modules
+
+# Hasil build
+dist
+dist-ssr
+
+# Environment dan rahasia
+.env
+.env.*
+!.env.example
+
+# Log
+*.log
+npm-debug.log*
+
+# Cache tool
+.vite
+*.tsbuildinfo
+.vercel
+
+# Editor dan sistem operasi
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+Thumbs.db
